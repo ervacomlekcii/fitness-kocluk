@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yönetim Paneli | Online Fitness Koçluğu</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .admin-wrap {
+      max-width: 920px;
+      margin: 36px auto;
+      padding: 0 18px 48px;
+    }
+    .admin-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 22px;
+      margin-bottom: 20px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+    }
+    .admin-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .admin-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding: 14px;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      background: #f8fafc;
+    }
+    .badge-pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: #e2e8f0;
+      color: #1e293b;
+    }
+    .btn-sm {
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 13px;
+    }
+    .btn-approve { background: #0f766e; color: #fff; }
+    .btn-reject  { background: #b91c1c; color: #fff; }
+    .btn-neutral { background: #e2e8f0; color: #0f172a; }
+    .slot-grid-admin {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .slot-toggle-btn {
+      padding: 10px 8px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #0f172a;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .slot-toggle-btn.blocked {
+      background: #fee2e2;
+      border-color: #fca5a5;
+      color: #991b1b;
+      text-decoration: line-through;
+    }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body class="light-theme">
+  <div class="admin-wrap">
+    <div id="loginBox" class="admin-card">
+      <h2>Yönetim Paneli Girişi</h2>
+      <p>Randevu taleplerini onaylamak ve saatleri yönetmek için şifreyi gir.</p>
+      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:14px;">
+        <input
+          type="password"
+          id="adminPassInput"
+          placeholder="Yönetim şifresi"
+          style="padding:10px 14px; border:1px solid #cbd5e1; border-radius:8px; min-width:220px;"
+        />
+        <button id="adminLoginBtn" class="btn-sm btn-approve" type="button">Giriş Yap</button>
+      </div>
+      <p id="loginError" style="color:#b91c1c; margin-top:10px; font-size:14px;"></p>
+    </div>
+
+    <div id="panelBox" class="hidden">
+      <div class="admin-top">
+        <div>
+          <h1 style="margin:0; font-size:24px;">Randevu & Saat Yönetimi</h1>
+          <small style="color:#475569;">Telefonundan veya bilgisayardan anlık yönetim</small>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <a href="index.html" class="btn-sm btn-neutral" style="text-decoration:none;">Ana Sayfa</a>
+          <button id="adminLogoutBtn" class="btn-sm btn-neutral" type="button">Çıkış</button>
+        </div>
+      </div>
+
+      <div class="admin-card">
+        <h3 style="margin-top:0;">Gelen Randevu Talepleri</h3>
+        <div id="appointmentsList">Yükleniyor...</div>
+      </div>
+
+      <div class="admin-card">
+        <h3 style="margin-top:0;">Tarih Bazlı Saat Kapatma / Açma</h3>
+        <label for="adminDateInput" style="font-weight:600; margin-right:8px;">Tarih:</label>
+        <input type="date" id="adminDateInput" style="padding:8px 12px; border:1px solid #cbd5e1; border-radius:8px;" />
+        <div id="adminSlotsGrid" class="slot-grid-admin"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Firebase SDK (index.html ile aynı sürüm/ayar yapısını kullan) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script>
+    const ADMIN_PASS = "Gtrcm6rr.";
+    const defaultSlots = [
+      "09:00", "10:00", "11:00", "12:00",
+      "14:00", "15:00", "16:00", "17:00", "18:00"
+    ];
+
+    const loginBox = document.getElementById("loginBox");
+    const panelBox = document.getElementById("panelBox");
+    const adminPassInput = document.getElementById("adminPassInput");
+    const adminLoginBtn = document.getElementById("adminLoginBtn");
+    const adminLogoutBtn = document.getElementById("adminLogoutBtn");
+    const loginError = document.getElementById("loginError");
+    const appointmentsList = document.getElementById("appointmentsList");
+    const adminDateInput = document.getElementById("adminDateInput");
+    const adminSlotsGrid = document.getElementById("adminSlotsGrid");
+
+    if (adminDateInput && !adminDateInput.value) {
+      adminDateInput.valueAsDate = new Date();
+    }
+
+    function showPanelIfAuthenticated() {
+      if (sessionStorage.getItem("coachAdminAuth") === "1") {
+        loginBox.classList.add("hidden");
+        panelBox.classList.remove("hidden");
+        startAdminListeners();
+      } else {
+        loginBox.classList.remove("hidden");
+        panelBox.classList.add("hidden");
+      }
+    }
+
+    adminLoginBtn.addEventListener("click", () => {
+      if (adminPassInput.value === ADMIN_PASS) {
+        sessionStorage.setItem("coachAdminAuth", "1");
+        loginError.textContent = "";
+        showPanelIfAuthenticated();
+      } else {
+        loginError.textContent = "Şifre hatalı.";
+      }
+    });
+
+    adminLogoutBtn.addEventListener("click", () => {
+      sessionStorage.removeItem("coachAdminAuth");
+      showPanelIfAuthenticated();
+    });
+
+    let unsubApps = null;
+    let unsubBlocked = null;
+
+    function startAdminListeners() {
+      if (typeof db === "undefined") {
+        appointmentsList.innerHTML = "<p>Firestore bağlantısı bulunamadı. Firebase yapılandırmasını kontrol edin.</p>";
+        return;
+      }
+
+      if (unsubApps) unsubApps();
+      unsubApps = db.collection("appointments")
+        .orderBy("createdAt", "desc")
+        .onSnapshot((snap) => {
+          if (snap.empty) {
+            appointmentsList.innerHTML = "<p style='color:#64748b;'>Henüz randevu talebi yok.</p>";
+            return;
+          }
+          appointmentsList.innerHTML = "";
+          snap.forEach((doc) => {
+            const d = doc.data();
+            const row = document.createElement("div");
+            row.className = "admin-row";
+            row.innerHTML = `
+              <div>
+                <strong>${d.name || "İsimsiz"}</strong>
+                <span class="badge-pill">${d.date || "-"} • ${d.time || "-"}</span>
+                <span class="badge-pill">${d.status || "Beklemede"}</span>
+                ${d.program ? `<div style="font-size:13px; color:#475569; margin-top:4px;">Program: ${d.program}</div>` : ""}
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button class="btn-sm btn-approve" data-id="${doc.id}" data-action="Onaylandı">Onayla</button>
+                <button class="btn-sm btn-reject" data-id="${doc.id}" data-action="Reddedildi">Reddet</button>
+                <button class="btn-sm btn-neutral" data-id="${doc.id}" data-action="delete">Sil</button>
+              </div>
+            `;
+            appointmentsList.appendChild(row);
+          });
+
+          appointmentsList.querySelectorAll("button[data-id]").forEach((btn) => {
+            btn.addEventListener("click", async () => {
+              const id = btn.getAttribute("data-id");
+              const action = btn.getAttribute("data-action");
+              if (action === "delete") {
+                await db.collection("appointments").doc(id).delete();
+              } else {
+                await db.collection("appointments").doc(id).update({ status: action });
+              }
+            });
+          });
+        });
+
+      renderAdminSlotsForDate();
+    }
+
+    function renderAdminSlotsForDate() {
+      if (typeof db === "undefined" || !adminDateInput.value) return;
+      const dateStr = adminDateInput.value;
+      if (unsubBlocked) unsubBlocked();
+
+      unsubBlocked = db.collection("blockedSlots")
+        .doc(dateStr)
+        .onSnapshot((doc) => {
+          const blocked = doc.exists ? (doc.data().times || []) : [];
+          adminSlotsGrid.innerHTML = "";
+
+          defaultSlots.forEach((slot) => {
+            const isBlocked = blocked.includes(slot);
+            const b = document.createElement("button");
+            b.type = "button";
+            b.className = "slot-toggle-btn" + (isBlocked ? " blocked" : "");
+            b.textContent = slot;
+            b.addEventListener("click", async () => {
+              const updated = isBlocked
+                ? blocked.filter((t) => t !== slot)
+                : [...blocked, slot];
+              await db.collection("blockedSlots").doc(dateStr).set(
+                { times: updated },
+                { merge: true }
+              );
+            });
+            adminSlotsGrid.appendChild(b);
+          });
+        });
+    }
+
+    adminDateInput.addEventListener("change", renderAdminSlotsForDate);
+    showPanelIfAuthenticated();
+  </script>
+</body>
+</html>

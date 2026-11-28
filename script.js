@@ -236,7 +236,19 @@ if (createBookingBtn) {
             status: "pending",
             createdAt: firebase.firestore.FieldValue.serverTimestamp()
         }).then(() => {
-            alert("Randevu talebiniz alındı, eğitmen onayı bekleniyor.");
+           fetch("https://hook.eu1.make.com/raius42mgfhpcalai5osjm2u4k3yqhzj", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: name,
+          date: date,
+          time: selectedTime
+        })
+      }).catch((webhookErr) => {
+        console.warn("Bildirim gonderilemedi:", webhookErr);
+      });
+
+      alert("Randevu talebiniz alındı, eğitmen onayı bekleniyor.");
         }).catch((err) => {
             console.error("Randevu kaydı hatası:", err);
             alert("Randevu gönderilirken bir hata oluştu.");
