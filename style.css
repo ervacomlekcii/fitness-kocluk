@@ -254,6 +254,22 @@ margin-bottom: 12px;
     .hero h1{
         font-size: 2.5rem;
     }
+header,
+  .navbar,
+  .header-container {
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 10px 12px;
+    overflow: visible;
+  }
+
+  .logo,
+  .brand,
+  a[href="#"] {
+    flex-shrink: 0;
+    font-size: 16px;
+    white-space: nowrap;
+  }
 }
 
 .panel{
@@ -262,6 +278,11 @@ margin-bottom: 12px;
     border-radius: 12px;
     padding: 28px;
 
+}
+.logo,
+.logo span {
+  display: inline !important;
+  visibility: visible !important;
 }
 
 .trainer-panel{
