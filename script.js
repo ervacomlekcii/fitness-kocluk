@@ -244,6 +244,7 @@ if (createBookingBtn) {
           date: date,
           time: selectedTime
         })
+
       }).catch((webhookErr) => {
         console.warn("Bildirim gonderilemedi:", webhookErr);
       });
@@ -385,3 +386,85 @@ if (joinCallBtn) {
 if (closeModalBtn) {
   closeModalBtn.addEventListener("click", stopVideoCall);
 }
+
+// KVKK & Gizlilik Modal Kontrolü
+const openLegalModalBtn = document.getElementById("openLegalModalBtn");
+const legalModal = document.getElementById("legalModal");
+const closeLegalModalBtn = document.getElementById("closeLegalModalBtn");
+const acceptLegalBtn = document.getElementById("acceptLegalBtn");
+const kvkkCheck = document.getElementById("kvkkCheck");
+
+if (openLegalModalBtn && legalModal) {
+  openLegalModalBtn.addEventListener("click", (e) => {
+    e.preventDefault();
+    legalModal.classList.remove("hidden");
+  });
+}
+
+if (closeLegalModalBtn && legalModal) {
+  closeLegalModalBtn.addEventListener("click", () => {
+    legalModal.classList.add("hidden");
+  });
+}
+
+if (acceptLegalBtn && legalModal) {
+  acceptLegalBtn.addEventListener("click", () => {
+    if (kvkkCheck) kvkkCheck.checked = true;
+    legalModal.classList.add("hidden");
+  });
+}
+
+// Eğitmen Hakkında Modal Kontrolü
+const openTrainerModalLink = document.querySelector('.nav-links a[href="#egitmen"]');
+const trainerModal = document.getElementById("trainerModal");
+const closeTrainerModalBtn = document.getElementById("closeTrainerModalBtn");
+const trainerBookBtn = document.getElementById("trainerBookBtn");
+
+if (openTrainerModalLink && trainerModal) {
+  openTrainerModalLink.addEventListener("click", (e) => {
+    e.preventDefault();
+    trainerModal.classList.remove("hidden");
+  });
+}
+
+if (closeTrainerModalBtn && trainerModal) {
+  closeTrainerModalBtn.addEventListener("click", () => {
+    trainerModal.classList.add("hidden");
+  });
+}
+
+if (trainerModal) {
+  trainerModal.addEventListener("click", (e) => {
+    if (e.target === trainerModal) {
+      trainerModal.classList.add("hidden");
+    }
+  });
+}
+
+if (trainerBookBtn && trainerModal) {
+  trainerBookBtn.addEventListener("click", () => {
+    trainerModal.classList.add("hidden");
+  });
+}
+
+const memberNameInput = document.getElementById("memberNameInput");
+const extraBookingFields = document.getElementById("extraBookingFields");
+const memberPhoneInput = document.getElementById("memberPhone");
+const memberAgeInput = document.getElementById("memberAge");
+const memberHeightInput = document.getElementById("memberHeight");
+const memberWeightInput = document.getElementById("memberWeight");
+
+function toggleExtraBookingFields() {
+  if (!memberNameInput || !extraBookingFields) return;
+  const hasName = memberNameInput.value.trim().length > 0;
+  extraBookingFields.style.display = hasName ? "block" : "none";
+}
+
+if (memberNameInput) {
+  memberNameInput.addEventListener("input", toggleExtraBookingFields);
+  memberNameInput.addEventListener("change", toggleExtraBookingFields);
+}
+
+toggleExtraBookingFields();
+
+toggleExtraBookingFields();

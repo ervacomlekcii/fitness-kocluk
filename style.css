@@ -1241,6 +1241,75 @@ header .btn:hover,
     box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05) !important;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
+/* Üst menüdeki Eğitmen Hakkında linkine zarif vurgu (isteğe bağlı) */
+.nav-links a[href="#egitmen"] {
+  font-weight: 500;
+  letter-spacing: 0.2px;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.nav-links a[href="#egitmen"]:hover {
+  opacity: 0.85;
+  transform: translateY(-1px);
+}
+
+/* Eğitmen Modal Kartı */
+.trainer-modal-card {
+  max-width: 540px;
+  border-radius: 18px;
+  padding: 24px;
+}
+
+.trainer-modal-title {
+  font-weight: 600;
+  font-size: 17px;
+}
+
+.trainer-modal-body h3 {
+  margin: 12px 0 4px;
+  font-size: 22px;
+}
+
+.trainer-subtitle {
+  font-size: 13px;
+  opacity: 0.75;
+  margin-bottom: 14px;
+}
+
+.trainer-modal-body p {
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.trainer-highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0 20px;
+}
+
+.trainer-highlights span {
+  font-size: 12px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.trainer-cta-btn {
+  display: inline-block;
+  text-align: center;
+  width: 100%;
+}
+
+.hidden {
+  display: none !important;
+}
+
 
 
 

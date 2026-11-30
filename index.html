@@ -25,6 +25,7 @@
                 <a href="#programlar">Programlar</a>
                 <a href="#randevu">Randevu Al</a>
                 <a href="#iletisim">İletişim</a>
+                <a href="#egitmen">Eğitmen Hakkında</a>
             </nav>
             <a href="#randevu" class="btn btn-primary">Ön Görüşme Planla</a>
             
@@ -71,7 +72,7 @@
           <h3>Yağ Yakımı & Kondisyon</h3>
           <p class="card-desc">Kas kütlesini koruyarak sürdürülebilir yağ yakımı ve yüksek metabolik kondisyon sağlayan dönüşüm planı.</p>
           <ul class="feature-list">
-            <li>✓ HIIT ve direnç odaklı antrenman planı</li>
+            <li>✓ HIIT (High-Intensity Interval Training) ve direnç odaklı antrenman planı</li>
             <li>✓ Yasaksız, sürdürülebilir beslenme düzeni</li>
             <li>✓ 7/24 WhatsApp üzerinden soru-cevap</li>
             <li>✓ İki haftada bir canlı değerlendirme</li>
@@ -121,6 +122,28 @@
             <label>Müsait Saatler (seçmek için tıkla)</label>
             <div id="timeSlotsContainer" class="slots-grid"></div>
           </div>
+          <!-- Randevu Seçildiğinde Açılacak Fiziksel Bilgiler & Telefon -->
+  <div id="extraBookingFields" style="display: none; margin-top: 12px;">
+  <div class="form-group">
+    <label for="memberPhone">Telefon Numarası</label>
+    <input type="tel" id="memberPhone" placeholder="05XX XXX XX XX" />
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;">
+    <div class="form-group">
+      <label for="memberAge">Yaş</label>
+      <input type="number" id="memberAge" min="12" max="99" placeholder="Örn: 25" />
+    </div>
+    <div class="form-group">
+      <label for="memberHeight">Boy (cm)</label>
+      <input type="number" id="memberHeight" min="100" max="230" placeholder="Örn: 175" />
+    </div>
+    <div class="form-group">
+      <label for="memberWeight">Kilo (kg)</label>
+      <input type="number" id="memberWeight" min="30" max="250" placeholder="Örn: 70" />
+    </div>
+  </div>
+</div>
           <!-- Gizlilik ve Koşullar Onay Kutuları -->
 <div class="legal-consents" style="margin: 15px 0; font-size: 13px; text-align: left; color: #ccc;">
     <label style="display: flex; align-items: flex-start; gap: 8px; margin-bottom: 8px; cursor: pointer;">
@@ -206,6 +229,7 @@
         </div>
         </div>
     </div>
+    <div id="extraBookingFields" class="hidden" style="margin-top: 12px;"></div>
     
     <!-- KOŞULLAR VE GİZLİLİK PENCERESİ (MODAL) -->
 <div id="legalModal" class="modal hidden">
@@ -221,6 +245,35 @@
         </div>
         <button id="acceptLegalBtn" class="btn-primary" style="width: 100%; margin-top: 15px;">Okudum, Kabul Ediyorum</button>
     </div>
+</div>
+  <!-- EĞİTMEN HAKKINDA MODAL -->
+<div id="trainerModal" class="modal hidden">
+  <div class="modal-content trainer-modal-card">
+    <div class="modal-header">
+      <span class="trainer-modal-title">Eğitmen Hakkında</span>
+      <button id="closeTrainerModalBtn" class="close-btn" type="button">&times;</button>
+    </div>
+
+    <div class="trainer-modal-body">
+      <h3>Ad Soyad / Uzmanlık Başlığı</h3>
+      <p class="trainer-subtitle">Kişiye Özel Online Fitness &amp; Sürdürülebilir Gelişim Koçu</p>
+      <p>
+        Kısa, akıcı ve güven veren özgeçmiş metnini buraya yazabilirsin. Antrenman felsefeni,
+        danışanlarınla nasıl ilerlediğini ve süreci nasıl takip ettiğini birkaç cümleyle özetlemek
+        sayfayı yormadan çok şık durur.
+      </p>
+
+      <div class="trainer-highlights">
+        <span>Birebir Program</span>
+        <span>Haftalık Takip</span>
+        <span>Sürdürülebilir Denge</span>
+      </div>
+
+      <a href="#randevu" id="trainerBookBtn" class="btn btn-primary trainer-cta-btn">
+        Ön Görüşme Planla
+      </a>
+    </div>
+  </div>
 </div>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
