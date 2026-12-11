@@ -1339,6 +1339,10 @@ html {
   display: none !important;
 }
 
+.panel-box h3 {
+  color: #ffffff;
+}
+
 
 
 
