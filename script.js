@@ -226,7 +226,7 @@ if (createBookingBtn) {
         }
 
         // Google E-Tablo'ya (Apps Script) veri gönder
-        fetch("https://script.google.com/macros/s/AKfycbw7n7qXTkUYc2ws7g55lTKaptJhRAEN0v0yNfDVXHqache271hTasn40-XGBLzeFHX8/exec", {
+        fetch("https://script.google.com/macros/s/AKfycbw64jglCto3VFJvpQkIHBtApRE4nQt-LA4mbOTyUDobWYiOMD5wEtcUOyZm4PHzxr4Z/exec", {
             method: "POST",
             mode: "no-cors",
             body: JSON.stringify({
