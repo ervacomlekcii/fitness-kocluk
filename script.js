@@ -213,15 +213,11 @@ const createBookingBtn = document.getElementById("createBookingBtn");
 
 if (createBookingBtn) {
     createBookingBtn.addEventListener("click", () => {
-        const name = bookingNameInput ? bookingNameInput.value.trim() : "";
+        const name = memberNameInput ? memberNameInput.value.trim() : "";
         const date = bookingDateInput ? bookingDateInput.value : "";
 
-        if (!name) {
-            alert("Lütfen adınızı ve soyadınızı girin.");
-            return;
-        }
-        if (!date) {
-            alert("Lütfen bir tarih seçin.");
+        if (!name || !date) {
+            alert("Lütfen adınızı ve tarih bilgisini girin.");
             return;
         }
         if (!selectedTime) {
@@ -229,39 +225,37 @@ if (createBookingBtn) {
             return;
         }
 
-        db.collection("appointments").add({
-            name: name,
-            date: date,
-            time: selectedTime,
-            status: "pending",
-            createdAt: firebase.firestore.FieldValue.serverTimestamp()
-        }).then(() => {
-           fetch("https://script.google.com/macros/s/AKfycbw7n7qXTkUYc2ws7g55lTKaptJhRAEN0v0yNfDVXHqache271hTasn40-XGBLzeFHX8/exec", {
-  method: "POST",
-  mode: "no-cors",
-  body: JSON.stringify({
-    name: name,
-    date: date,
-    time: selectedTime,
-    phone: memberPhoneInput ? memberPhoneInput.value.trim() : "",
-    age: memberAgeInput ? memberAgeInput.value.trim() : "",
-    height: memberHeightInput ? memberHeightInput.value.trim() : "",
-    weight: memberWeightInput ? memberWeightInput.value.trim() : ""
-  
-}).catch((webhookErr) => {
-  console.warn("Bildirim gonderilemedi:", webhookErr);
-});
-    
-
-      }).catch((webhookErr) => {
-        console.warn("Bildirim gonderilemedi:", webhookErr);
-      });
-
-      alert("Randevu talebiniz alındı, eğitmen onayı bekleniyor.");
-        }).catch((err) => {
-            console.error("Randevu kaydı hatası:", err);
-            alert("Randevu gönderilirken bir hata oluştu.");
+        // Google E-Tablo'ya (Apps Script) veri gönder
+        fetch("https://script.google.com/macros/s/AKfycbw7n7qXTkUYc2ws7g55lTKaptJhRAEN0v0yNfDVXHqache271hTasn40-XGBLzeFHX8/exec", {
+            method: "POST",
+            mode: "no-cors",
+            body: JSON.stringify({
+                name: name,
+                date: date,
+                time: selectedTime,
+                phone: memberPhoneInput ? memberPhoneInput.value.trim() : "",
+                age: memberAgeInput ? memberAgeInput.value.trim() : "",
+                height: memberHeightInput ? memberHeightInput.value.trim() : "",
+                weight: memberWeightInput ? memberWeightInput.value.trim() : ""
+            })
+        }).catch((webhookErr) => {
+            console.warn("E-tablo bildirimi gönderilemedi:", webhookErr);
         });
+
+        // Firebase yapılandırıldıysa kaydet
+        if (typeof db !== "undefined") {
+            db.collection("appointments").add({
+                name: name,
+                date: date,
+                time: selectedTime,
+                status: "pending",
+                createdAt: firebase.firestore.FieldValue.serverTimestamp()
+            }).catch((err) => {
+                console.warn("Firebase kaydı atlandı:", err);
+            });
+        }
+
+        alert("Randevu talebiniz alındı, eğitmen onayı bekleniyor.");
     });
 }
 
