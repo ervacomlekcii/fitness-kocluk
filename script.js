@@ -236,14 +236,22 @@ if (createBookingBtn) {
             status: "pending",
             createdAt: firebase.firestore.FieldValue.serverTimestamp()
         }).then(() => {
-           fetch("https://hook.eu1.make.com/raius42mgfhpcalai5osjm2u4k3yqhzj", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: name,
-          date: date,
-          time: selectedTime
-        })
+           fetch("https://script.google.com/macros/s/AKfycbw7n7qXTkUYc2ws7g55lTKaptJhRAEN0v0yNfDVXHqache271hTasn40-XGBLzeFHX8/exec", {
+  method: "POST",
+  mode: "no-cors",
+  body: JSON.stringify({
+    name: name,
+    date: date,
+    time: selectedTime,
+    phone: memberPhoneInput ? memberPhoneInput.value.trim() : "",
+    age: memberAgeInput ? memberAgeInput.value.trim() : "",
+    height: memberHeightInput ? memberHeightInput.value.trim() : "",
+    weight: memberWeightInput ? memberWeightInput.value.trim() : ""
+  
+}).catch((webhookErr) => {
+  console.warn("Bildirim gonderilemedi:", webhookErr);
+});
+    
 
       }).catch((webhookErr) => {
         console.warn("Bildirim gonderilemedi:", webhookErr);
