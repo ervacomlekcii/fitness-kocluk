@@ -450,7 +450,15 @@ margin: 14px 0 6px;
     border-radius: 12px;
     overflow: hidden;
     border: 1px solid var(--border);
+    
 }
+.modal-content h2,
+.modal-content h3,
+.modal-content .modal-header,
+.modal-content .modal-title {
+  color: #0f172a;
+}
+
 
 .modal-header{
     display: flex;
