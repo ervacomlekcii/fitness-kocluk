@@ -82,6 +82,7 @@
                      Oda Adı: <b>${item.roomName}</b><br>
                      Görüşme Linki: https://meet.jit.si/${encodeURIComponent(item.roomName)}<br>
                      <button class="btn-start" style="margin-top:8px;" data-room="${encodeURIComponent(item.roomName)}" data-name="${encodeURIComponent(item.name || "Danışan")}" onclick="openRoomFromBtn(this)">Görüşmeye Gir / Eğitmenle Paylaş</button>
+                     <a class="btn-approve" style="display:inline-block; text-decoration:none; margin-top:8px; margin-left:6px;" href="${buildWhatsAppRoomUrl(item.phone, item.name, item.roomName)}" target="_blank" rel="noopener">WhatsApp'ta Aç</a>
                    </div>`
                 : ""
             }
@@ -121,6 +122,16 @@
       document.getElementById("videoContainer").innerHTML = "";
       document.getElementById("videoArea").style.display = "none";
     }
+
+    function buildWhatsAppRoomUrl(phoneWithCountryCode, clientName, roomName) {
+  const cleanPhone = String(phoneWithCountryCode || "").replace(/\D/g, "");
+  const roomUrl = `https://meet.jit.si/${encodeURIComponent(roomName)}`;
+  const message =
+    `Merhaba ${clientName || ""}, canlı koçluk görüşme odamız hazır.\n` +
+    `Oda Adı: ${roomName}\n` +
+    `Bağlantı: ${roomUrl}`;
+  return `https://wa.me/${cleanPhone}?text=${encodeURIComponent(message)}`;
+}
 
     loadAppointments();
   </script>
