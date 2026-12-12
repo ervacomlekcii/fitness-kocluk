@@ -226,29 +226,21 @@ if (createBookingBtn) {
         }
 
         // Google E-Tablo'ya (Apps Script) veri gönder
-        fetch("https://script.google.com/macros/s/AKfycbw64jglCto3VFJvpQkIHBtApRE4nQt-LA4mbOTyUDobWYiOMD5wEtcUOyZm4PHzxr4Z/exec", {
+        fetch("https://script.google.com/macros/s/AKfycbyEkYQ-SR7ic0cK5b_tvl1Lwh4wqGBsB_OWVnNUO_FoB2agL0E8aNUK4VuDN8y9oJ6f/exec", {
             method: "POST",
             mode: "no-cors",
             body: JSON.stringify({
-                name: name,
-                date: date,
-                time: selectedTime,
-                phone: memberPhoneInput ? memberPhoneInput.value.trim() : "",
-                age: memberAgeInput ? memberAgeInput.value.trim() : "",
-                height: memberHeightInput ? memberHeightInput.value.trim() : "",
-                weight: memberWeightInput ? memberWeightInput.value.trim() : "",
-                body: JSON.stringify({
           name: name,
           date: date,
           time: selectedTime,
           phone: memberPhoneInput ? memberPhoneInput.value.trim() : "",
-          email: document.getElementById("clientEmail")
-            ? document.getElementById("clientEmail").value.trim()
-            : "",
           age: memberAgeInput ? memberAgeInput.value.trim() : "",
           height: memberHeightInput ? memberHeightInput.value.trim() : "",
-          weight: memberWeightInput ? memberWeightInput.value.trim() : ""
-        })
+          weight: memberWeightInput ? memberWeightInput.value.trim() : "",
+          email: document.getElementById("clientEmail")
+            ? document.getElementById("clientEmail").value.trim()
+            : ""
+
             })
         }).catch((webhookErr) => {
             console.warn("E-tablo bildirimi gönderilemedi:", webhookErr);
