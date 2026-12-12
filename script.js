@@ -501,7 +501,7 @@ toggleExtraBookingFields();
 })();
 
 (function initClientMeetingScreen() {
-  const MEETING_WEB_APP_URL =
+  const MEETING_WEB_APP_URL ="https://script.google.com/macros/s/AKfycbw64jglCto3VFJvpQkIHBtApRE4nQt-LA4mbOTyUDobWYiOMD5wEtcUOyZm4PHzxr4Z/exec";
     "https://script.google.com/macros/s/AKfycbw64jglCto3VFJvpQkIHBtApRE4nQt-LA4mbOTyUDx578iT-L7mQ4d1t5Z4r8dG_u4A/exec";
 
   const phoneInput = document.getElementById("clientLookupPhone");
