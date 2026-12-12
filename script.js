@@ -470,3 +470,32 @@ if (memberNameInput) {
 toggleExtraBookingFields();
 
 toggleExtraBookingFields();
+
+(function initWhatsAppContactLink() {
+  const WHATSAPP_PHONE = "905011580454"; // Başında + veya 0 olmadan ülke koduyla yaz
+  const DEFAULT_MESSAGE =
+    "Merhaba, randevu ve ön görüşme talebim için yazıyorum. En kısa sürede dönüş yapacağız.";
+
+  function buildContactWhatsAppUrl(customText) {
+    const cleanPhone = String(WHATSAPP_PHONE || "").replace(/\D/g, "");
+    const text = customText && customText.trim() ? customText.trim() : DEFAULT_MESSAGE;
+    return `https://wa.me/${cleanPhone}?text=${encodeURIComponent(text)}`;
+  }
+
+  const waBtn = document.getElementById("whatsappContactBtn");
+  if (!waBtn) return;
+
+  waBtn.href = buildContactWhatsAppUrl(DEFAULT_MESSAGE);
+
+  waBtn.addEventListener("click", () => {
+    const nameInput =
+      document.querySelector('input[name="name"], input[name="ad"], #name, #adSoyad');
+    const nameVal = nameInput && nameInput.value ? nameInput.value.trim() : "";
+
+    const finalMessage = nameVal
+      ? `Merhaba, ben ${nameVal}. ${DEFAULT_MESSAGE}`
+      : DEFAULT_MESSAGE;
+
+    waBtn.href = buildContactWhatsAppUrl(finalMessage);
+  });
+})();
