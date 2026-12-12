@@ -224,6 +224,13 @@ if (createBookingBtn) {
             alert("Lütfen müsait saatlerden birini seçin.");
             return;
         }
+        const kvkkCheck = document.getElementById("kvkkCheck");
+    const paymentPrivacyCheck = document.getElementById("paymentPrivacyCheck");
+
+    if ((kvkkCheck && !kvkkCheck.checked) || (paymentPrivacyCheck && !paymentPrivacyCheck.checked)) {
+      alert("Lütfen KVKK ve ödeme gizliliği onay kutucuklarını işaretleyin.");
+      return;
+    }
 
         // Google E-Tablo'ya (Apps Script) veri gönder
         fetch("https://script.google.com/macros/s/AKfycbyEkYQ-SR7ic0cK5b_tvl1Lwh4wqGBsB_OWVnNUO_FoB2agL0E8aNUK4VuDN8y9oJ6f/exec", {
