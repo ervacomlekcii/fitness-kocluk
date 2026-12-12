@@ -64,7 +64,7 @@
               <span class="badge">${item.status} • Görüşme: ${item.callActive ? "AKTİF" : "KAPALI"}</span>
             </div>
             <div class="meta">
-              Tarih: <b>${item.date || "-"}</b> | Saat: <b>${item.time || "-"}</b><br>
+              Tarih: <b>${formatDisplayDate(item.date)}</b> | Saat: <b>${formatDisplayTime(item.time)}</b><br>
               Telefon: ${item.phone || "-"} | Yaş/Boy/Kilo: ${item.age || "-"}/${item.height || "-"}/${item.weight || "-"}
             </div>
             <div class="actions">
