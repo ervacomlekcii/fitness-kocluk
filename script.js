@@ -236,7 +236,19 @@ if (createBookingBtn) {
                 phone: memberPhoneInput ? memberPhoneInput.value.trim() : "",
                 age: memberAgeInput ? memberAgeInput.value.trim() : "",
                 height: memberHeightInput ? memberHeightInput.value.trim() : "",
-                weight: memberWeightInput ? memberWeightInput.value.trim() : ""
+                weight: memberWeightInput ? memberWeightInput.value.trim() : "",
+                body: JSON.stringify({
+          name: name,
+          date: date,
+          time: selectedTime,
+          phone: memberPhoneInput ? memberPhoneInput.value.trim() : "",
+          email: document.getElementById("clientEmail")
+            ? document.getElementById("clientEmail").value.trim()
+            : "",
+          age: memberAgeInput ? memberAgeInput.value.trim() : "",
+          height: memberHeightInput ? memberHeightInput.value.trim() : "",
+          weight: memberWeightInput ? memberWeightInput.value.trim() : ""
+        })
             })
         }).catch((webhookErr) => {
             console.warn("E-tablo bildirimi gönderilemedi:", webhookErr);
