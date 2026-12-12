@@ -499,3 +499,87 @@ toggleExtraBookingFields();
     waBtn.href = buildContactWhatsAppUrl(finalMessage);
   });
 })();
+
+(function initClientMeetingScreen() {
+  const MEETING_WEB_APP_URL =
+    "https://script.google.com/macros/s/AKfycbw64jglCto3VFJvpQkIHBtApRE4nQt-LA4mbOTyUDx578iT-L7mQ4d1t5Z4r8dG_u4A/exec";
+
+  const phoneInput = document.getElementById("clientLookupPhone");
+  const joinBtn = document.getElementById("clientJoinRoomBtn");
+  const leaveBtn = document.getElementById("clientLeaveRoomBtn");
+  const statusEl = document.getElementById("clientMeetingStatus");
+  const videoContainer = document.getElementById("clientVideoContainer");
+
+  if (!phoneInput || !joinBtn || !statusEl || !videoContainer) return;
+
+  function normalizePhone10(raw) {
+    const digits = String(raw || "").replace(/\D/g, "");
+    return digits.length > 10 ? digits.slice(-10) : digits;
+  }
+
+  function renderClientJitsiRoom(roomName, clientName) {
+    const safeRoom = encodeURIComponent(roomName);
+    const displayName = encodeURIComponent(clientName || "Danışan");
+    videoContainer.style.display = "block";
+    videoContainer.innerHTML = `
+      <div style="margin-bottom: 8px; font-weight: 600;">
+        Aktif Oda: ${roomName}
+      </div>
+      <iframe
+        src="https://meet.jit.si/${safeRoom}#userInfo.displayName=%22${displayName}%22"
+        style="width: 100%; height: 460px; border: 0; border-radius: 10px;"
+        allow="camera; microphone; fullscreen; display-capture; autoplay"
+        allowfullscreen
+      ></iframe>
+    `;
+    if (leaveBtn) leaveBtn.style.display = "inline-block";
+  }
+
+  function closeClientJitsiRoom() {
+    videoContainer.innerHTML = "";
+    videoContainer.style.display = "none";
+    if (leaveBtn) leaveBtn.style.display = "none";
+  }
+
+  joinBtn.addEventListener("click", async () => {
+    const targetPhone = normalizePhone10(phoneInput.value);
+    if (targetPhone.length < 10) {
+      statusEl.textContent = "Lütfen başında 0 olmadan 10 haneli telefon numaranızı girin.";
+      return;
+    }
+
+    statusEl.textContent = "Görüşme durumu kontrol ediliyor...";
+    closeClientJitsiRoom();
+
+    try {
+      const res = await fetch(MEETING_WEB_APP_URL);
+      const data = await res.json();
+      const rows = Array.isArray(data.rows) ? data.rows : [];
+
+      const matchingRows = rows.filter(
+        (item) => normalizePhone10(item.phone) === targetPhone
+      );
+      const activeRecord = [...matchingRows]
+        .reverse()
+        .find((item) => Boolean(item.callActive) && Boolean(item.roomName));
+
+      if (!activeRecord) {
+        statusEl.textContent =
+          "Şu an bu numara için aktif bir canlı görüşme odası görünmüyor. Eğitmeniniz görüşmeyi başlattığında tekrar deneyin.";
+        return;
+      }
+
+      statusEl.textContent = `Görüşme aktif. ${activeRecord.name || "Danışan"} için odaya bağlanıldı.`;
+      renderClientJitsiRoom(activeRecord.roomName, activeRecord.name);
+    } catch (err) {
+      statusEl.textContent = "Bağlantı kontrol edilirken bir hata oluştu: " + err.message;
+    }
+  });
+
+  if (leaveBtn) {
+    leaveBtn.addEventListener("click", () => {
+      closeClientJitsiRoom();
+      statusEl.textContent = "Görüşme ekranından ayrıldınız.";
+    });
+  }
+})();

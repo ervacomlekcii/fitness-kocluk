@@ -303,5 +303,37 @@
   WhatsApp ile Yaz
 </a>
 
+<section id="clientMeetingSection" class="client-meeting-box" style="margin: 32px auto; max-width: 640px; padding: 20px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.18);">
+  <h3>Canlı Koçluk Görüşme Ekranı</h3>
+  <p style="margin-bottom: 12px;">Onaylanmış görüşmeniz aktifse telefon numaranızla odaya bağlanabilirsiniz.</p>
+
+  <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px;">
+    <input
+      id="clientLookupPhone"
+      type="tel"
+      placeholder="Telefon numaranız (ör. 5523542102)"
+      style="flex: 1; min-width: 200px; padding: 10px 12px; border-radius: 8px; border: 1px solid #ccc;"
+    />
+    <button
+      id="clientJoinRoomBtn"
+      type="button"
+      style="padding: 10px 16px; border-radius: 8px; border: none; cursor: pointer;"
+    >
+      Odayı Kontrol Et / Bağlan
+    </button>
+    <button
+      id="clientLeaveRoomBtn"
+      type="button"
+      style="display: none; padding: 10px 14px; border-radius: 8px; border: none; cursor: pointer;"
+    >
+      Görüşmeden Ayrıl
+    </button>
+  </div>
+
+  <p id="clientMeetingStatus" style="margin: 8px 0; font-size: 0.95rem;"></p>
+
+  <div id="clientVideoContainer" style="display: none; margin-top: 12px;"></div>
+</section>
+
 </body>
 </html>
