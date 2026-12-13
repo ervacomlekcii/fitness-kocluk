@@ -1365,38 +1365,45 @@ html {
   color: #ffffff;
 }
 
-/* Mobil Paket Kartları - Kaydırılabilir & Estetik Görünüm */
+/* Mobil Paket Kartları (.grid-3 > .card) - Kaydırılabilir & Estetik */
 @media (max-width: 768px) {
-  /* .paketler-kapsayici yerine kendi paket listesi kapsayıcı sınıfını yaz */
-  .paketler-kapsayici {
+  #programlar .grid-3 {
     display: flex !important;
     flex-direction: row !important;
     flex-wrap: nowrap !important;
-    gap: 14px;
-    overflow-x: auto;
-    overflow-y: visible;
-    scroll-snap-type: x mandatory;
-    -webkit-overflow-scrolling: touch;
-    scroll-padding-left: 16px;
-    padding: 12px 16px 20px 16px;
-    scrollbar-width: none; /* Firefox'ta çirkin kaydırma çubuğunu gizler */
+    gap: 14px !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    scroll-snap-type: x mandatory !important;
+    -webkit-overflow-scrolling: touch !important;
+    scroll-padding-left: 16px !important;
+    padding: 12px 16px 20px 16px !important;
+    scrollbar-width: none;
   }
 
-  .paketler-kapsayici::-webkit-scrollbar {
-    display: none; /* Safari/Chrome'da kaydırma çubuğunu gizler */
+  #programlar .grid-3::-webkit-scrollbar {
+    display: none;
   }
 
-  /* .paket-karti yerine tek bir paket kartının sınıfını yaz */
-  .paketler-kapsayici > .paket-karti {
-    flex: 0 0 84%;
-    max-width: 84%;
-    min-width: 280px;
-    scroll-snap-align: start;
-    box-sizing: border-box;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
+  #programlar .grid-3 > .card {
+    flex: 0 0 85% !important;
+    max-width: 85% !important;
+    min-width: 85% !important;
+    scroll-snap-align: start !important;
+    box-sizing: border-box !important;
+    display: flex !important;
+    flex-direction: column !important;
   }
+
+  #programlar .grid-3 > .card .btn,
+  #programlar .grid-3 > .card button,
+  #programlar .grid-3 > .card a.btn {
+    margin-top: auto !important;
+    width: 100% !important;
+    text-align: center !important;
+    box-sizing: border-box !important;
+  }
+}
 
   /* Kart içindeki "Detaylı Bilgi İste" butonunu tek satırda tutmak istersen */
   .paketler-kapsayici .paket-karti button,
@@ -1405,7 +1412,6 @@ html {
     width: 100%;
     margin-top: auto;
   }
-}
 
 
 
