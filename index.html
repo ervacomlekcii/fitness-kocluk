@@ -154,18 +154,22 @@
   />
 </div>
           <!-- Gizlilik ve Koşullar Onay Kutuları -->
-<div class="legal-consents" style="margin: 15px 0; font-size: 13px; text-align: left; color: #ccc;">
-    <label style="display: flex; align-items: flex-start; gap: 8px; margin-bottom: 8px; cursor: pointer;">
-        <input type="checkbox" id="kvkkCheck" style="margin-top: 3px;" required>
-        <span>
-            <a href="#" id="openLegalModalBtn" style="color: #00e676; text-decoration: underline;">KVKK Aydınlatma Metni, Gizlilik ve Ödeme Güvenliği Koşulları</a>'nı okudum, kabul ediyorum.
-        </span>
-    </label>
-    <label style="display: flex; align-items: flex-start; gap: 8px; cursor: pointer;">
-        <input type="checkbox" id="paymentPrivacyCheck" style="margin-top: 3px;" required>
-        <span>Kart ve ödeme bilgilerimin site sunucularında saklanmadığını, yalnızca 256-bit SSL ve lisanslı ödeme kuruluşları (3D Secure) güvencesiyle işlem yapıldığını onaylıyorum.</span>
-    </label>
-</div>
+          <div class="legal-consents" style="margin: 15px 0; font-size: 13px; text-align: left; color: #ccc;">
+            <label style="display: flex; align-items: flex-start; gap: 8px; margin-bottom: 8px; cursor: pointer;">
+              <input type="checkbox" id="kvkkCheck" style="margin-top: 3px;" required>
+              <span>
+                <a href="#" id="openLegalModalBtn" style="color: #00e676; text-decoration: underline;">KVKK ve Gizlilik Politikası</a>'nı okudum, kabul ediyorum.
+              </span>
+            </label>
+
+            <label style="display: flex; align-items: flex-start; gap: 8px; cursor: pointer;">
+              <input type="checkbox" id="paymentPrivacyCheck" style="margin-top: 3px;" required>
+              <span>
+                Kart ve ödeme bilgilerimin site sunucularında saklanmadığını, yalnızca 256-bit SSL ve lisanslı ödeme altyapısı üzerinden işlendiğini kabul ediyorum.
+              </span>
+            </label>
+          </div>
+
           <button id="createBookingBtn" class="btn btn-primary full-width">Randevu Talebi Oluştur</button>
 
           <!-- Üye Randevu Durum Kartı -->

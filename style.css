@@ -1,3 +1,23 @@
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+  box-sizing: border-box;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+.container,
+.booking-grid,
+.panel-box,
+.booking-grid > div,
+input,
+select,
+button {
+  max-width: 100%;
+  min-width: 0;
+}
 html {
     scroll-behavior: smooth;
 }
