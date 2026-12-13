@@ -18,6 +18,8 @@ button {
   max-width: 100%;
   min-width: 0;
 }
+
+
 html {
     scroll-behavior: smooth;
 }
@@ -1361,6 +1363,48 @@ html {
 
 .panel-box h3 {
   color: #ffffff;
+}
+
+/* Mobil Paket Kartları - Kaydırılabilir & Estetik Görünüm */
+@media (max-width: 768px) {
+  /* .paketler-kapsayici yerine kendi paket listesi kapsayıcı sınıfını yaz */
+  .paketler-kapsayici {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    gap: 14px;
+    overflow-x: auto;
+    overflow-y: visible;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scroll-padding-left: 16px;
+    padding: 12px 16px 20px 16px;
+    scrollbar-width: none; /* Firefox'ta çirkin kaydırma çubuğunu gizler */
+  }
+
+  .paketler-kapsayici::-webkit-scrollbar {
+    display: none; /* Safari/Chrome'da kaydırma çubuğunu gizler */
+  }
+
+  /* .paket-karti yerine tek bir paket kartının sınıfını yaz */
+  .paketler-kapsayici > .paket-karti {
+    flex: 0 0 84%;
+    max-width: 84%;
+    min-width: 280px;
+    scroll-snap-align: start;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  /* Kart içindeki "Detaylı Bilgi İste" butonunu tek satırda tutmak istersen */
+  .paketler-kapsayici .paket-karti button,
+  .paketler-kapsayici .paket-karti .btn {
+    white-space: nowrap;
+    width: 100%;
+    margin-top: auto;
+  }
 }
 
 
