@@ -1427,6 +1427,15 @@ html {
   width: 100% !important;
   margin-bottom: 10px !important;
   cursor: pointer !important;
+  list-style: none !important;
+}
+
+.legal-consents label::before,
+.legal-consents label::after,
+.legal-consents span::before,
+.legal-consents span::after {
+  content: none !important;
+  display: none !important;
 }
 
 .legal-consents input[type="checkbox"] {
@@ -1442,6 +1451,7 @@ html {
   max-width: 18px !important;
   margin: 2px 0 0 0 !important;
   padding: 0 !important;
+  border-radius: 3px !important;
   accent-color: #00b894 !important;
 }
 
