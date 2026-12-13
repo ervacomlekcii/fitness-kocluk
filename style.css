@@ -1460,6 +1460,28 @@ html {
   min-width: 0 !important;
   line-height: 1.45 !important;
 }
+.legal-consents label {
+  display: flex !important;
+  align-items: flex-start !important;
+  gap: 10px !important;
+  margin-bottom: 10px !important;
+  cursor: pointer !important;
+  list-style: none !important;
+}
+
+.legal-consents label input[type="checkbox"] {
+  all: revert !important;
+  flex: 0 0 18px !important;
+  width: 18px !important;
+  height: 18px !important;
+  margin-top: 2px !important;
+  cursor: pointer !important;
+}
+
+.legal-consents label > span {
+  flex: 1 !important;
+  min-width: 0 !important;
+}
 
 
 
