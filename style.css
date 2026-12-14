@@ -1483,6 +1483,26 @@ html {
   min-width: 0 !important;
 }
 
+.nav-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  flex-shrink: 0;
+  text-decoration: none;
+}
+
+.logo span {
+  display: inline;
+  white-space: nowrap;
+}
+
 
 
 
