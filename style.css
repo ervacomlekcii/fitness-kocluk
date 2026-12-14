@@ -1650,5 +1650,58 @@ body {
   }
 }
 
+@media (max-width: 768px) {
+  .navbar .nav-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+  }
+
+  .navbar .nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px 10px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 8px 10px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .navbar .nav-links a {
+    font-size: 13px;
+    padding: 6px 8px;
+    border-radius: 8px;
+    white-space: nowrap;
+  }
+}
+
+.footer .logo,
+.footer-brand .logo {
+  display: inline-flex;
+  align-items: center;
+  color: #ffffff !important;
+  font-weight: 800;
+  text-decoration: none;
+  margin-bottom: 8px;
+}
+
+.footer .logo span,
+.footer-brand .logo span {
+  color: #2dd4bf !important;
+}
+
+.footer-brand p {
+  color: #cbd5e1;
+  font-size: 14px;
+  line-height: 1.5;
+  max-width: 340px;
+  margin: 0;
+}
+
 
 
