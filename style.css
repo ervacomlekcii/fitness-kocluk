@@ -1884,5 +1884,20 @@ body {
   }
 }
 
+@media (max-width: 768px) {
+  .navbar .nav-content {
+    position: relative !important;
+    padding-bottom: 24px !important;
+  }
+
+  .navbar .mobile-menu-btn {
+    position: absolute !important;
+    left: 16px !important;
+    top: auto !important;
+    bottom: 6px !important;
+    transform: none !important;
+  }
+}
+
 
 

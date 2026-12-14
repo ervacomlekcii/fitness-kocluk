@@ -1,3 +1,14 @@
+if ("scrollRestoration" in history) {
+  history.scrollRestoration = "manual";
+}
+
+window.scrollTo(0, 0);
+
+if (window.location.hash) {
+  history.replaceState(null, "", window.location.pathname + window.location.search);
+}
+window.scrollTo(0, 0);
+
 // Varsayılan randevu saatleri (index.html veya üst kısımda tanımlı değilse kullanılır)
 const defaultSlots = [
     "09:00", "10:00", "11:00", "12:00",
