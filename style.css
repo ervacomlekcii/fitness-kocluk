@@ -1784,5 +1784,42 @@ body {
   }
 }
 
+@media (max-width: 768px) {
+  .navbar .nav-content {
+    position: relative !important;
+    min-height: 54px;
+  }
+
+  .navbar .mobile-menu-btn {
+    position: absolute !important;
+    left: 14px !important;
+    top: 14px !important;
+    transform: none !important;
+    display: inline-flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+    align-items: stretch !important;
+    width: 36px !important;
+    height: 28px !important;
+    padding: 5px 6px !important;
+    background: #ffffff !important;
+    border: 1px solid #d1d5db !important;
+    border-radius: 8px !important;
+    z-index: 1002 !important;
+  }
+
+  .navbar .mobile-menu-btn span {
+    display: block !important;
+    width: 100% !important;
+    height: 2px !important;
+    min-height: 2px !important;
+    max-height: 2px !important;
+    background-color: #0b6b5e !important;
+    border-radius: 999px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+}
+
 
 
