@@ -1533,6 +1533,20 @@ a.logo span {
   white-space: nowrap !important;
 }
 
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+.navbar,
+.nav-content {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow-x: hidden;
+}
+
 
 
 
