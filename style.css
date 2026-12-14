@@ -1151,7 +1151,7 @@ html {
   header .logo,
   header .brand,
   header a:first-child {
-    color: #ffffff !important;
+    color: #0b6b5e !important;
     white-space: nowrap;
   }
 
@@ -1547,6 +1547,27 @@ body {
   overflow-x: hidden;
 }
 
+.nav-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  flex-shrink: 0;
+  text-decoration: none;
+  color: #0b6b5e;
+}
+
+.logo span {
+  display: inline;
+  white-space: nowrap;
+  color: #111827;
+}
 
 
 
