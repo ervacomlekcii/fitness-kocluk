@@ -650,3 +650,36 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 });
+
+document.addEventListener("DOMContentLoaded", () => {
+  const trainerModal = document.getElementById("trainerModal");
+  const closeTrainerModalBtn = document.getElementById("closeTrainerModalBtn");
+  const egitmenLinks = document.querySelectorAll('a[href="#egitmen"]');
+
+  if (trainerModal) {
+    egitmenLinks.forEach((link) => {
+      link.addEventListener("click", (e) => {
+        e.preventDefault();
+        trainerModal.classList.remove("hidden");
+        trainerModal.classList.add("active");
+        trainerModal.style.display = "flex";
+      });
+    });
+
+    if (closeTrainerModalBtn) {
+      closeTrainerModalBtn.addEventListener("click", () => {
+        trainerModal.classList.add("hidden");
+        trainerModal.classList.remove("active");
+        trainerModal.style.display = "none";
+      });
+    }
+
+    trainerModal.addEventListener("click", (e) => {
+      if (e.target === trainerModal) {
+        trainerModal.classList.add("hidden");
+        trainerModal.classList.remove("active");
+        trainerModal.style.display = "none";
+      }
+    });
+  }
+});
