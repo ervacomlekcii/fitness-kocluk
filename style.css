@@ -1899,5 +1899,40 @@ body {
   }
 }
 
+@media (min-width: 769px) {
+  #randevu .booking-grid,
+  #randevu .booking-grid.single-view {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: flex-start !important;
+  }
+
+  #randevu .panel-box {
+    width: 100% !important;
+    max-width: 540px !important;
+    margin: 0 auto !important;
+  }
+}
+
+@media (min-width: 769px) {
+  #randevu .booking-grid,
+  #randevu .booking-grid.single-view {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: flex-start !important;
+  }
+
+  #randevu .panel-box {
+    width: 100% !important;
+    max-width: 540px !important;
+    margin: 0 auto !important;
+  }
+}
+
+section[id],
+div[id] {
+  scroll-margin-top: 90px;
+}
+
 
 
