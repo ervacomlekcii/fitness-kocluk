@@ -721,11 +721,14 @@ document.addEventListener("click", function (e) {
 
   if (btn) {
     e.preventDefault();
+    e.stopImmediatePropagation();
     nav.classList.toggle("active");
+    nav.classList.toggle("menu-acik");
     return;
   }
 
   if (!e.target.closest("#navLinks, .nav-links")) {
     nav.classList.remove("active");
+    nav.classList.remove("menu-acik");
   }
-});
+}, true);
