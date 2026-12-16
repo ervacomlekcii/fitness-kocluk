@@ -1964,3 +1964,128 @@ div[id] {
     padding-left: 18px !important;
   }
 }
+
+@media (max-width: 768px) {
+  .navbar,
+  .navbar .nav-content {
+    position: relative !important;
+    overflow: visible !important;
+  }
+
+  /* Üç çizgi butonu: sayfa kaydırılınca takip etmez, header altında sabit durur */
+  .navbar .mobile-menu-btn {
+    position: absolute !important;
+    top: 108px !important;
+    left: 16px !important;
+    bottom: auto !important;
+    transform: none !important;
+    display: inline-flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    gap: 5px !important;
+    width: 40px !important;
+    height: 36px !important;
+    padding: 8px 9px !important;
+    background: #ffffff !important;
+    border: 1px solid #d1d5db !important;
+    border-radius: 10px !important;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08) !important;
+    cursor: pointer !important;
+    z-index: 500 !important;
+  }
+
+  .navbar .mobile-menu-btn span {
+    display: block !important;
+    width: 100% !important;
+    height: 2px !important;
+    background-color: #0b6b5e !important;
+    border-radius: 999px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  /* Açılır menü: sayfa ile birlikte kalır, soldan sağa kayarak açılır */
+  #navLinks,
+  .navbar .nav-links {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    position: absolute !important;
+    top: 152px !important;
+    left: 16px !important;
+    width: 230px !important;
+    max-width: calc(100vw - 32px) !important;
+    background: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 14px !important;
+    padding: 8px !important;
+    box-shadow: 0 14px 30px rgba(15, 23, 42, 0.16) !important;
+    gap: 2px !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    transform: translateX(-28px) !important;
+    transition: transform 0.24s ease, opacity 0.2s ease, visibility 0.2s ease !important;
+    z-index: 999 !important;
+  }
+
+  #navLinks.active,
+  #navLinks.menu-acik,
+  .navbar .nav-links.active,
+  .navbar .nav-links.menu-acik {
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    transform: translateX(0) !important;
+  }
+
+  /* Menü içi linkler: sola hizalı ve düzenli */
+  #navLinks a,
+  .navbar .nav-links a {
+    display: block !important;
+    width: 100% !important;
+    text-align: left !important;
+    padding: 11px 14px !important;
+    border-radius: 10px !important;
+    color: #0f172a !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    text-decoration: none !important;
+    box-sizing: border-box !important;
+  }
+
+  #navLinks a:not(:last-child),
+  .navbar .nav-links a:not(:last-child) {
+    border-bottom: 1px solid #f1f5f9 !important;
+  }
+
+  #navLinks a:hover,
+  #navLinks a:active,
+  .navbar .nav-links a:hover,
+  .navbar .nav-links a:active {
+    background-color: #f0fdf9 !important;
+    color: #0b6b5e !important;
+  }
+
+  /* Tarih seçici kutusunu panel sınırına sabitle */
+  #randevu,
+  #randevu .panel-box,
+  #randevu .form-group {
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  #randevu input[type="date"],
+  #randevu .date-picker,
+  #randevu .form-group input,
+  #randevu .form-group select {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+}
