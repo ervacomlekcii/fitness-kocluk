@@ -689,3 +689,27 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 });
+
+function getSmartBookingDate() {
+  const now = new Date();
+  const target = new Date(now);
+
+  // Saat 12:00 ve sonrasındaysa bir sonraki güne geç
+  if (now.getHours() >= 12) {
+    target.setDate(target.getDate() + 1);
+  }
+
+  const yyyy = target.getFullYear();
+  const mm = String(target.getMonth() + 1).padStart(2, "0");
+  const dd = String(target.getDate()).padStart(2, "0");
+  return `${yyyy}-${mm}-${dd}`;
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  const dateInput = document.querySelector('#randevu input[type="date"]');
+  if (dateInput) {
+    const smartDate = getSmartBookingDate();
+    dateInput.value = smartDate;
+    dateInput.dispatchEvent(new Event("change", { bubbles: true }));
+  }
+});
