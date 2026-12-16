@@ -732,3 +732,38 @@ document.addEventListener("click", function (e) {
     nav.classList.remove("menu-acik");
   }
 }, true);
+
+(function () {
+  function initMenu() {
+    const btn = document.getElementById("mobileMenuBtn") || document.querySelector(".mobile-menu-btn");
+    const nav = document.getElementById("navLinks") || document.querySelector(".nav-links");
+    if (!btn || !nav) return;
+
+    btn.addEventListener("click", function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      nav.classList.toggle("active");
+      nav.classList.toggle("menu-acik");
+    });
+
+    nav.querySelectorAll("a").forEach(function (a) {
+      a.addEventListener("click", function () {
+        nav.classList.remove("active");
+        nav.classList.remove("menu-acik");
+      });
+    });
+
+    document.addEventListener("click", function (e) {
+      if (!nav.contains(e.target) && !btn.contains(e.target)) {
+        nav.classList.remove("active");
+        nav.classList.remove("menu-acik");
+      }
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initMenu);
+  } else {
+    initMenu();
+  }
+})();

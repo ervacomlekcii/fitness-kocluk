@@ -1866,166 +1866,101 @@ div[id] {
   }
 }
 
-/* Sabit header altında bölüm başlıklarının gizlenmesini önle */
-section[id],
-div[id] {
-  scroll-margin-top: 90px;
-}
-
-/* Yasal onay kutuları hizalaması */
-.legal-consents label {
-  display: flex !important;
-  align-items: flex-start !important;
-  gap: 10px !important;
-  width: 100% !important;
-  margin-bottom: 10px !important;
-}
-
-.legal-consents input[type="checkbox"] {
-  flex: 0 0 18px !important;
-  width: 18px !important;
-  height: 18px !important;
-  margin: 2px 0 0 0 !important;
-}
-
-.legal-consents label span {
-  flex: 1 !important;
-  min-width: 0 !important;
-  line-height: 1.45 !important;
-}
-
-/* Masaüstü görünümü */
-@media (min-width: 769px) {
-  .mobile-menu-btn {
-    display: none !important;
-  }
-
-  #randevu .booking-grid,
-  #randevu .booking-grid.single-view {
-    display: flex !important;
-    justify-content: center !important;
-    align-items: flex-start !important;
-  }
-
-  #randevu .panel-box {
-    width: 100% !important;
-    max-width: 540px !important;
-    margin: 0 auto !important;
-  }
-}
-
-/* Sadece mobil / telefon görünümü */
 @media (max-width: 768px) {
-  .navbar {
-    position: relative !important;
-    overflow: visible !important;
-  }
-
-  .navbar .nav-content {
-    position: relative !important;
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
-    justify-content: center !important;
-    gap: 10px !important;
-    min-height: 54px;
-    padding: 14px 16px 26px !important;
-    overflow: visible !important;
-  }
-
+  /* Üç çizgi menü butonu: header çizgisinin hemen altında, sol hizada */
   .navbar .mobile-menu-btn {
-    position: absolute !important;
+    position: fixed !important;
+    top: 98px !important;
     left: 16px !important;
-    top: auto !important;
-    bottom: -26px !important;
+    bottom: auto !important;
     transform: none !important;
     display: inline-flex !important;
     flex-direction: column !important;
-    justify-content: space-between !important;
-    align-items: stretch !important;
-    width: 36px !important;
-    height: 28px !important;
-    padding: 5px 6px !important;
+    justify-content: center !important;
+    gap: 5px !important;
+    width: 40px !important;
+    height: 36px !important;
+    padding: 8px 9px !important;
     background: #ffffff !important;
     border: 1px solid #d1d5db !important;
-    border-radius: 8px !important;
-    cursor: pointer;
-    z-index: 1005 !important;
+    border-radius: 10px !important;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08) !important;
+    cursor: pointer !important;
+    z-index: 99998 !important;
   }
 
   .navbar .mobile-menu-btn span {
     display: block !important;
     width: 100% !important;
     height: 2px !important;
-    min-height: 2px !important;
-    max-height: 2px !important;
     background-color: #0b6b5e !important;
     border-radius: 999px !important;
     padding: 0 !important;
     margin: 0 !important;
   }
 
+  /* Varsayılan kapalı durum (solda gizli) */
   #navLinks,
   .navbar .nav-links {
-    display: none !important;
+    display: flex !important;
+    flex-direction: column !important;
+    position: fixed !important;
+    top: 142px !important;
+    left: 16px !important;
+    width: 235px !important;
+    max-width: calc(100vw - 32px) !important;
+    background: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 16px !important;
+    padding: 8px !important;
+    box-shadow: 0 16px 34px rgba(15, 23, 42, 0.16) !important;
+    gap: 2px !important;
     opacity: 0 !important;
     visibility: hidden !important;
     pointer-events: none !important;
-  }
-
-  #navLinks.active,
-  .navbar .nav-links.active {
-    display: flex !important;
-    flex-direction: column !important;
-    opacity: 1 !important;
-    visibility: visible !important;
-    pointer-events: auto !important;
-    position: fixed !important;
-    top: 132px !important;
-    left: 16px !important;
-    width: 220px !important;
-    background: #ffffff !important;
-    border: 1px solid #d1d5db !important;
-    border-radius: 14px !important;
-    padding: 8px !important;
-    box-shadow: 0 14px 30px rgba(15, 23, 42, 0.2) !important;
-    gap: 4px !important;
+    transform: translateX(-24px) !important;
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease, visibility 0.2s ease !important;
     z-index: 99999 !important;
   }
 
-  #navLinks.active a,
-  .navbar .nav-links.active a {
-    display: block !important;
-    padding: 10px 12px !important;
-    border-radius: 8px !important;
-    color: #111827 !important;
+  /* Açıldığında soldan sağa kayarak belirir */
+  #navLinks.active,
+  #navLinks.menu-acik,
+  .navbar .nav-links.active,
+  .navbar .nav-links.menu-acik {
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    transform: translateX(0) !important;
+  }
+
+  /* Menü içi linkler: sola hizalı ve şık */
+  #navLinks a,
+  .navbar .nav-links a {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    text-align: left !important;
+    padding: 11px 14px !important;
+    border-radius: 10px !important;
+    color: #0f172a !important;
     font-size: 14px !important;
     font-weight: 500 !important;
     text-decoration: none !important;
-    text-align: left !important;
+    transition: background-color 0.18s ease, color 0.18s ease, padding-left 0.18s ease !important;
   }
 
-  #navLinks.active a:hover,
-  .navbar .nav-links.active a:hover {
-    background: #f0fdf9 !important;
+  #navLinks a:not(:last-child),
+  .navbar .nav-links a:not(:last-child) {
+    border-bottom: 1px solid #f1f5f9 !important;
+  }
+
+  #navLinks a:hover,
+  #navLinks a:active,
+  .navbar .nav-links a:hover,
+  .navbar .nav-links a:active {
+    background-color: #f0fdf9 !important;
     color: #0b6b5e !important;
-  }
-
-  #randevu .form-group {
-    min-width: 0 !important;
-    max-width: 100% !important;
-  }
-
-  #randevu input[type="date"],
-  #randevu .date-picker,
-  #randevu .form-group input,
-  #randevu .form-group select {
-    display: block !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    min-width: 0 !important;
-    box-sizing: border-box !important;
-    margin-left: 0 !important;
-    margin-right: 0 !important;
+    padding-left: 18px !important;
   }
 }
