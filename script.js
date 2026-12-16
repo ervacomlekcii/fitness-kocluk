@@ -713,3 +713,19 @@ document.addEventListener("DOMContentLoaded", () => {
     dateInput.dispatchEvent(new Event("change", { bubbles: true }));
   }
 });
+
+document.addEventListener("click", function (e) {
+  const btn = e.target.closest("#mobileMenuBtn, .mobile-menu-btn");
+  const nav = document.getElementById("navLinks") || document.querySelector(".nav-links");
+  if (!nav) return;
+
+  if (btn) {
+    e.preventDefault();
+    nav.classList.toggle("active");
+    return;
+  }
+
+  if (!e.target.closest("#navLinks, .nav-links")) {
+    nav.classList.remove("active");
+  }
+});
