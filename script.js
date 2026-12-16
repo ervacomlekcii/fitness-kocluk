@@ -664,3 +664,28 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 });
+
+document.addEventListener("DOMContentLoaded", () => {
+  const btn = document.getElementById("mobileMenuBtn") || document.querySelector(".mobile-menu-btn");
+  const nav = document.getElementById("navLinks") || document.querySelector(".nav-links");
+
+  if (!btn || !nav) return;
+
+  btn.addEventListener("click", (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    nav.classList.toggle("active");
+  });
+
+  nav.querySelectorAll("a").forEach((item) => {
+    item.addEventListener("click", () => {
+      nav.classList.remove("active");
+    });
+  });
+
+  document.addEventListener("click", (e) => {
+    if (!nav.contains(e.target) && !btn.contains(e.target)) {
+      nav.classList.remove("active");
+    }
+  });
+});
