@@ -606,26 +606,7 @@ toggleExtraBookingFields();
   }
 })();
 
-.legal-consents label {
-  display: flex !important;
-  align-items: flex-start !important;
-  gap: 10px !important;
-  width: 100% !important;
-  margin-bottom: 10px !important;
-}
 
-.legal-consents input[type="checkbox"] {
-  flex: 0 0 18px !important;
-  width: 18px !important;
-  height: 18px !important;
-  margin: 2px 0 0 0 !important;
-}
-
-.legal-consents label span {
-  flex: 1 !important;
-  min-width: 0 !important;
-  line-height: 1.45 !important;
-}
 
 document.addEventListener("DOMContentLoaded", () => {
   const mobileMenuBtn = document.getElementById("mobileMenuBtn");
