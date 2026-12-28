@@ -2189,3 +2189,23 @@ div.package-card.free-trial-card > span.package-badge {
     flex: 0 0 100% !important;
   }
 }
+/* Ücretsiz karttaki listeyi diğer paketlerle aynı tik (✓) görünümüne getir */
+div.package-card.free-trial-card > ul.package-features {
+  list-style: none !important;
+  padding-left: 0 !important;
+  margin-left: 0 !important;
+}
+
+div.package-card.free-trial-card > ul.package-features > li {
+  position: relative;
+  padding-left: 22px;
+}
+
+div.package-card.free-trial-card > ul.package-features > li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: #0f3d2e;
+  font-weight: 700;
+}
