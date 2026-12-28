@@ -2253,3 +2253,44 @@ div.package-card.free-trial-card {
 .free-trial-card ~ * {
   margin-top: 14px !important;
 }
+/* Eğitmen Hakkında modalındaki 3 etiketi (chip) hizala */
+.modal-tags,
+.trainer-tags,
+.about-tags,
+.modal-pills,
+.trainer-pills {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+  margin-top: 14px !important;
+  margin-bottom: 18px !important;
+}
+
+/* Sınıf adın farklıysa modal içindeki son blok/liste elemanlarını yakala */
+[class*="modal"] ul:has(li),
+[class*="modal"] .tags,
+[class*="modal"] .chips {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+  padding: 0 !important;
+  list-style: none !important;
+}
+
+[class*="modal"] .tags > *,
+[class*="modal"] .chips > *,
+[class*="modal"] .modal-tags > *,
+[class*="modal"] .trainer-tags > *,
+[class*="modal"] .about-tags > *,
+[class*="modal"] .modal-pills > *,
+[class*="modal"] .trainer-pills > * {
+  background: #f3f7f5 !important;
+  color: #0f3d2e !important;
+  border: 1px solid rgba(198, 156, 58, 0.45) !important;
+  border-radius: 999px !important;
+  padding: 6px 12px !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  line-height: 1.2 !important;
+  white-space: nowrap !important;
+}
