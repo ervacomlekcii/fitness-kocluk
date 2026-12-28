@@ -2209,3 +2209,36 @@ div.package-card.free-trial-card > ul.package-features > li::before {
   color: #0f3d2e;
   font-weight: 700;
 }
+/* Mobilde ve masaüstünde ücretsiz kart tiklerini (✓) zorla uygula */
+.free-trial-card .package-features,
+div.package-card.free-trial-card ul.package-features {
+  list-style: none !important;
+  list-style-type: none !important;
+  padding-left: 0 !important;
+  margin-left: 0 !important;
+}
+
+.free-trial-card .package-features li,
+div.package-card.free-trial-card ul.package-features li {
+  list-style: none !important;
+  position: relative !important;
+  padding-left: 22px !important;
+}
+
+.free-trial-card .package-features li::before,
+div.package-card.free-trial-card ul.package-features li::before {
+  content: "✓" !important;
+  position: absolute !important;
+  left: 0 !important;
+  top: 0 !important;
+  color: #0f3d2e !important;
+  font-weight: 700 !important;
+}
+
+/* Masaüstünde alt satırdaki "EN ÇOK TERCİH EDİLEN" rozetinin taşmasını engelle */
+.free-trial-card .badge,
+.free-trial-card [class*="badge"]:not(.package-badge) {
+  grid-column: 1 / -1 !important;
+  justify-self: center !important;
+  margin-top: 8px !important;
+}
