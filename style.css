@@ -2145,3 +2145,29 @@ div[id] {
     margin-bottom: 16px !important;
   }
 }
+/* 1. Rozeti sadece metni kadar yap */
+.free-trial-card .package-badge {
+  display: inline-flex !important;
+  width: fit-content !important;
+  max-width: max-content !important;
+  align-self: flex-start !important;
+}
+
+/* 2. Mobilde alttaki paketlerin taşmasını ve üstteki yazıyla çakışmayı önle */
+@media (max-width: 900px) {
+  html,
+  body {
+    overflow-x: hidden !important;
+  }
+
+  .packages-grid,
+  .pricing-grid,
+  .cards-grid,
+  .plans-grid,
+  .packages-container,
+  .pricing-container {
+    max-width: 100% !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+}
