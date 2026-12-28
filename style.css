@@ -2799,3 +2799,88 @@ input[placeholder*="Telefon"] ~ button:hover,
   background-color: #175440 !important;
   border-color: #c8a44d !important;
 }
+/* VELORA Mobil Son Düzeltmeler */
+@media (max-width: 768px) {
+  /* 1. Navbar: logo, hamburger ve CTA tek satırda nefes alsın */
+  .navbar .nav-content,
+  header .nav-content {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 10px 12px !important;
+    padding-top: 10px !important;
+    padding-bottom: 10px !important;
+  }
+
+  .navbar .brand-mark {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .navbar .brand-logo {
+    height: 52px !important;
+  }
+
+  .navbar .mobile-menu-btn {
+    order: 2;
+    margin: 0 !important;
+  }
+
+  .navbar .btn,
+  .navbar a[href*="randevu"],
+  .navbar button.btn-primary {
+    order: 3;
+    width: 100%;
+    text-align: center;
+    justify-content: center;
+    margin: 0 !important;
+  }
+
+  /* 2. Canlı görüşme alanı: input ve "Odayı Kontrol Et / Bağlan" arası boşluk */
+  input[type="tel"],
+  input[placeholder*="Telefon"] {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-bottom: 10px !important;
+    box-sizing: border-box;
+  }
+
+  input[type="tel"] + button,
+  input[type="tel"] ~ button,
+  input[placeholder*="Telefon"] + button,
+  input[placeholder*="Telefon"] ~ button {
+    width: 100% !important;
+    margin-left: 0 !important;
+    box-sizing: border-box;
+  }
+}
+
+/* 3. Eğitmen Hakkında modalı: etiketleri düzgün rozet sırasına al */
+[class*="modal"] .tags,
+[class*="modal"] .badges,
+[class*="modal"] .pills,
+[class*="modal"] .modal-tags,
+[class*="modal"] .trainer-tags {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 8px !important;
+  margin: 14px 0 18px !important;
+}
+
+[class*="modal"] .pill,
+[class*="modal"] .chip,
+[class*="modal"] .tag,
+[class*="modal"] span[class*="badge"] {
+  display: inline-flex !important;
+  align-items: center !important;
+  padding: 6px 12px !important;
+  border-radius: 999px !important;
+  font-size: 12px !important;
+  line-height: 1.2 !important;
+  white-space: nowrap !important;
+  background: rgba(15, 61, 46, 0.08) !important;
+  color: #0f3d2e !important;
+  border: 1px solid rgba(158, 123, 43, 0.45) !important;
+}
