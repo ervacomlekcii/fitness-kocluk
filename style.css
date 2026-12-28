@@ -2884,3 +2884,228 @@ input[placeholder*="Telefon"] ~ button:hover,
   color: #0f3d2e !important;
   border: 1px solid rgba(158, 123, 43, 0.45) !important;
 }
+/* VELORA Mobil Navbar CTA & Açılır Menü Çizgisi */
+header .btn,
+header .btn-primary,
+header a[href*="randevu"],
+.navbar .btn,
+.navbar .btn-primary,
+.navbar a[href*="randevu"],
+#navLinks .btn,
+#navLinks a.btn {
+  background: #0f3d2e !important;
+  background-color: #0f3d2e !important;
+  background-image: none !important;
+  color: #f8f7f3 !important;
+  border: 1.5px solid #9e7b2b !important;
+  box-shadow: none !important;
+}
+
+header .btn:hover,
+.navbar .btn:hover,
+#navLinks .btn:hover {
+  background: #175440 !important;
+  background-color: #175440 !important;
+  border-color: #c8a44d !important;
+}
+
+/* Mobil açılır menüdeki tüm satırların (Eğitmen Hakkında dahil) alt çizgisi */
+#navLinks a,
+#navLinks button,
+.nav-links a,
+.nav-links button,
+.mobile-menu a,
+.mobile-menu button {
+  border-bottom: 1px solid rgba(15, 61, 46, 0.14) !important;
+}
+
+#navLinks a:last-child,
+#navLinks button:last-child,
+.nav-links a:last-child,
+.nav-links button:last-child {
+  border-bottom: none !important;
+}
+/* Masaüstünde "Randevu Al" menü linkini normal metne döndür */
+#navLinks a[href*="randevu"],
+.nav-links a[href*="randevu"],
+header nav a[href*="randevu"] {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  color: #0f3d2e !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+}
+
+#navLinks a[href*="randevu"]:hover,
+.nav-links a[href*="randevu"]:hover,
+header nav a[href*="randevu"]:hover {
+  color: #9e7b2b !important;
+}
+
+/* Sadece gerçek buton olan "Ön Görüşme Planla" zümrüt-altın kalsın */
+header .btn,
+.navbar .btn,
+#navLinks .btn,
+.nav-links .btn {
+  background: #0f3d2e !important;
+  color: #f8f7f3 !important;
+  border: 1.5px solid #9e7b2b !important;
+  padding: 10px 18px !important;
+  border-radius: 999px !important;
+}
+/* VELORA Mobil Açılır Menü: Tek Sütun + Sol Hiza + Temiz Çizgi */
+@media (max-width: 768px) {
+  #navLinks,
+  .nav-links,
+  .mobile-menu {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    width: 240px !important;
+    max-width: calc(100vw - 32px) !important;
+    padding: 4px 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  #navLinks > a,
+  #navLinks > button,
+  .nav-links > a,
+  .nav-links > button,
+  .mobile-menu > a,
+  .mobile-menu > button {
+    display: block !important;
+    width: 100% !important;
+    text-align: left !important;
+    float: none !important;
+    margin: 0 !important;
+    padding: 13px 18px !important;
+    line-height: 1.3 !important;
+    white-space: nowrap !important;
+    background: transparent !important;
+    border: 0 !important;
+    border-bottom: 1px solid rgba(15, 61, 46, 0.14) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    color: #0f3d2e !important;
+    box-sizing: border-box !important;
+  }
+
+  #navLinks > :last-child,
+  .nav-links > :last-child,
+  .mobile-menu > :last-child {
+    border-bottom: 0 !important;
+  }
+}
+/* VELORA Mobil Açılır Menü: taşma ve hiza düzeltmesi */
+@media (max-width: 768px) {
+  #navLinks,
+  .nav-links,
+  .mobile-menu {
+    display: flex;
+    flex-direction: column;
+    width: auto !important;
+    min-width: 210px;
+    max-width: calc(100vw - 32px);
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    padding: 6px 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  #navLinks a,
+  #navLinks button,
+  .nav-links a,
+  .nav-links button,
+  .mobile-menu a,
+  .mobile-menu button {
+    display: flex !important;
+    align-items: center !important;
+    width: 100% !important;
+    padding: 12px 18px !important;
+    margin: 0 !important;
+    line-height: 1.3 !important;
+    white-space: nowrap !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Menü içindeki "Randevu Al" taşmasın ve çizgisini korusun */
+  #navLinks a[href*="randevu"],
+  .nav-links a[href*="randevu"],
+  .mobile-menu a[href*="randevu"] {
+    background: transparent !important;
+    border: none !important;
+    border-bottom: 1px solid rgba(15, 61, 46, 0.14) !important;
+    border-radius: 0 !important;
+    padding: 12px 18px !important;
+    color: #0f3d2e !important;
+  }
+
+  #navLinks a:last-child,
+  .nav-links a:last-child,
+  .mobile-menu a:last-child {
+    border-bottom: none !important;
+  }
+}
+/* VELORA Mobil Menü - Kesin Sıfırlama */
+@media (max-width: 768px) {
+  #navLinks,
+  .nav-links,
+  .mobile-menu {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    width: 240px !important;
+    padding: 6px 0 !important;
+    gap: 0 !important;
+  }
+
+  #navLinks a,
+  #navLinks button,
+  .nav-links a,
+  .nav-links button,
+  .mobile-menu a,
+  .mobile-menu button {
+    position: static !important;
+    left: auto !important;
+    right: auto !important;
+    transform: none !important;
+    float: none !important;
+    margin: 0 !important;
+    margin-left: 0 !important;
+    padding: 12px 18px !important;
+    width: 100% !important;
+    text-align: left !important;
+    justify-content: flex-start !important;
+    box-sizing: border-box !important;
+    border-bottom: 1px solid rgba(15, 61, 46, 0.14) !important;
+  }
+
+  #navLinks :last-child,
+  .nav-links :last-child,
+  .mobile-menu :last-child {
+    border-bottom: 0 !important;
+  }
+}
+/* Eğitmen Hakkında satırının altına çizgiyi zorla getir */
+@media (max-width: 768px) {
+  #navLinks a:not(:last-of-type),
+  .nav-links a:not(:last-of-type),
+  .mobile-menu a:not(:last-of-type),
+  #navLinks a[href*="hakkimda"],
+  #navLinks a[href*="about"],
+  #navLinks button,
+  .nav-links button,
+  .mobile-menu button {
+    border-bottom: 1px solid rgba(15, 61, 46, 0.14) !important;
+  }
+
+  /* Eğer Randevu Al son satırsa onun altını temiz bırak */
+  #navLinks a[href*="randevu"],
+  .nav-links a[href*="randevu"],
+  .mobile-menu a[href*="randevu"] {
+    border-bottom: 0 !important;
+  }
+}
