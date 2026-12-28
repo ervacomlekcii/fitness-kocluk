@@ -1934,3 +1934,192 @@ div[id] {
     appearance: none !important;
   }
 }
+.free-trial-card {
+  border: 2px solid #c69c3a;
+  background-color: #faf8f4;
+}
+
+.free-trial-card .package-badge {
+  background-color: #0f3d2e;
+  color: #f6f4ef;
+}
+.free-trial-card {
+  background: #ffffff !important;
+}
+
+.free-trial-card .package-btn {
+  background: #0f3d2e !important;
+  border-color: #0f3d2e !important;
+}
+/* VELORA 4. Kart - Diğer 3 paketle aynı estetik */
+.free-trial-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: #ffffff;
+  border: 2px solid #c69c3a;
+  border-radius: 18px;
+  padding: 28px 24px;
+  box-shadow: 0 12px 28px rgba(15, 61, 46, 0.08);
+  color: #1f2924;
+}
+
+.free-trial-card .package-badge {
+  align-self: flex-start;
+  background: #0f3d2e;
+  color: #f6f4ef;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 999px;
+  letter-spacing: 0.3px;
+}
+
+.free-trial-card h3 {
+  margin: 2px 0 0;
+  font-size: 20px;
+  color: #0f3d2e;
+}
+
+.free-trial-card .package-price {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+  color: #0f3d2e;
+}
+
+.free-trial-card .package-desc {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #4b5550;
+}
+
+.free-trial-card .package-features {
+  margin: 4px 0 8px;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 14px;
+  color: #2b3530;
+}
+
+.free-trial-card .package-btn {
+  margin-top: auto;
+  display: block;
+  text-align: center;
+  text-decoration: none;
+  background: #0f3d2e;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 15px;
+  padding: 13px 18px;
+  border-radius: 10px;
+  border: 1px solid #c69c3a;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.free-trial-card .package-btn:hover {
+  background: #175943;
+  transform: translateY(-1px);
+}
+/* Paket kapsayıcısını 2x2 dengeli grid yap */
+.packages-grid,
+.pricing-grid,
+.cards-grid,
+.plans-grid,
+.packages-container,
+.pricing-container {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 24px !important;
+  align-items: stretch !important;
+}
+
+/* Tüm kartları aynı yükseklikte tut ve butonları alta hizala */
+.packages-grid > *,
+.pricing-grid > *,
+.cards-grid > *,
+.plans-grid > *,
+.packages-container > *,
+.pricing-container > * {
+  display: flex !important;
+  flex-direction: column !important;
+  height: 100% !important;
+}
+
+/* Ücretsiz 4. kartın iç estetiğini diğerleriyle eşitle */
+.free-trial-card {
+  background: #ffffff !important;
+  border: 2px solid #c69c3a !important;
+  border-radius: 18px !important;
+  padding: 28px 24px !important;
+  box-shadow: 0 12px 28px rgba(15, 61, 46, 0.08) !important;
+}
+
+.free-trial-card .package-btn {
+  margin-top: auto !important;
+  background: #0f3d2e !important;
+  border: 1px solid #0f3d2e !important;
+  color: #ffffff !important;
+  text-align: center !important;
+  text-decoration: none !important;
+  border-radius: 10px !important;
+  padding: 13px 18px !important;
+}
+
+/* Mobilde tek sütun */
+@media (max-width: 768px) {
+  .packages-grid,
+  .pricing-grid,
+  .cards-grid,
+  .plans-grid,
+  .packages-container,
+  .pricing-container {
+    grid-template-columns: 1fr !important;
+  }
+}
+/* 4. kartı alt satırda sağdaki boşluğu kapatacak şekilde genişlet */
+.free-trial-card {
+  grid-column: 1 / -1 !important;
+  display: grid !important;
+  grid-template-columns: 1.4fr 1fr auto;
+  align-items: center;
+  gap: 20px;
+}
+
+.free-trial-card .package-badge,
+.free-trial-card h3,
+.free-trial-card .package-price,
+.free-trial-card .package-desc {
+  grid-column: 1;
+}
+
+.free-trial-card .package-features {
+  grid-column: 2;
+  margin: 0 !important;
+}
+
+.free-trial-card .package-btn {
+  grid-column: 3;
+  width: auto;
+  min-width: 190px;
+  margin-top: 0 !important;
+}
+
+@media (max-width: 900px) {
+  .free-trial-card {
+    grid-template-columns: 1fr !important;
+  }
+
+  .free-trial-card .package-badge,
+  .free-trial-card h3,
+  .free-trial-card .package-price,
+  .free-trial-card .package-desc,
+  .free-trial-card .package-features,
+  .free-trial-card .package-btn {
+    grid-column: 1 !important;
+    width: 100%;
+  }
+}
