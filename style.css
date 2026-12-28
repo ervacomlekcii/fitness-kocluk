@@ -2627,3 +2627,175 @@ input[placeholder*="Telefon"]:focus {
   outline: none;
   border-color: var(--velora-gold) !important;
 }
+/* VELORA Modal & Kalan Buton Uyumu */
+.modal-content,
+.modal-box,
+.modal-card,
+[class*="modal"] > div {
+  background: #f8f7f3 !important;
+  border: 1px solid rgba(158, 123, 43, 0.35) !important;
+  color: #1f2d27 !important;
+}
+
+.modal-header,
+[class*="modal-header"] {
+  background: #0f3d2e !important;
+  color: #f8f7f3 !important;
+  border-bottom: 1px solid rgba(200, 164, 77, 0.45) !important;
+}
+
+/* Modal kapatma (x) butonu */
+.modal-close,
+.close-btn,
+[class*="modal"] button[class*="close"] {
+  background: #9e7b2b !important;
+  color: #f8f7f3 !important;
+  border: none !important;
+}
+
+/* Modal başlık ve alt satır */
+.modal h2,
+.modal h3,
+[class*="modal"] h2,
+[class*="modal"] h3 {
+  color: #0f3d2e !important;
+}
+
+[class*="modal"] .subtitle,
+[class*="modal"] [class*="role"] {
+  color: #9e7b2b !important;
+}
+
+/* Modal içindeki küçük etiketler (Birebir Program, Haftalık Takip vb.) */
+[class*="modal"] .pill,
+[class*="modal"] .chip,
+[class*="modal"] .tag,
+[class*="modal"] span[class*="badge"] {
+  background: rgba(15, 61, 46, 0.08) !important;
+  color: #0f3d2e !important;
+  border: 1px solid rgba(158, 123, 43, 0.4) !important;
+}
+
+/* Modal alt butonları (Ön Görüşme Planla) ve sayfa içi WhatsApp butonu */
+[class*="modal"] .btn,
+[class*="modal"] button:not([class*="close"]),
+a[href*="wa.me"],
+a[href*="whatsapp"] {
+  background: #0f3d2e !important;
+  color: #f8f7f3 !important;
+  border: 1px solid #c8a44d !important;
+}
+
+[class*="modal"] .btn:hover,
+[class*="modal"] button:not([class*="close"]):hover,
+a[href*="wa.me"]:hover,
+a[href*="whatsapp"]:hover {
+  background: #175440 !important;
+}
+/* Odayı Kontrol Et / Bağlan Butonu (VELORA Zümrüt + Altın) */
+button[id*="room"],
+button[id*="check"],
+button[onclick*="room"],
+button[onclick*="check"],
+#checkRoomBtn,
+#roomCheckBtn,
+.room-check-btn {
+  background: #0f3d2e !important;
+  color: #f8f7f3 !important;
+  border: 1.5px solid #9e7b2b !important;
+  border-radius: 8px !important;
+  font-weight: 600 !important;
+  box-shadow: none !important;
+}
+
+button[id*="room"]:hover,
+button[id*="check"]:hover,
+#checkRoomBtn:hover,
+#roomCheckBtn:hover,
+.room-check-btn:hover {
+  background: #175440 !important;
+  border-color: #c8a44d !important;
+}
+
+/* Eğitmen Hakkında Modalı: İç Hizalama, Rozetler ve Alt Buton */
+#trainerModal .modal-content,
+#aboutModal .modal-content,
+[class*="modal"] .modal-body,
+[class*="modal"] [class*="body"] {
+  padding: 24px 26px !important;
+  line-height: 1.65;
+}
+
+[class*="modal"] h2,
+[class*="modal"] h3 {
+  letter-spacing: 0.04em;
+  margin-bottom: 4px;
+}
+
+[class*="modal"] p {
+  color: #2c3a34 !important;
+  margin-bottom: 16px;
+}
+
+[class*="modal"] .tags,
+[class*="modal"] .badges,
+[class*="modal"] .pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0 18px;
+}
+
+[class*="modal"] button[type="submit"],
+[class*="modal"] .btn-primary,
+[class*="modal"] .btn-cta,
+[class*="modal"] a.btn,
+[class*="modal"] button:last-child:not([class*="close"]) {
+  width: 100%;
+  background: #0f3d2e !important;
+  color: #f8f7f3 !important;
+  border: 1.5px solid #9e7b2b !important;
+  border-radius: 8px !important;
+  padding: 12px 18px !important;
+  font-weight: 600 !important;
+}
+
+[class*="modal"] button[type="submit"]:hover,
+[class*="modal"] .btn-primary:hover,
+[class*="modal"] .btn-cta:hover,
+[class*="modal"] a.btn:hover,
+[class*="modal"] button:last-child:not([class*="close"]):hover {
+  background: #175440 !important;
+  border-color: #c8a44d !important;
+}
+/* Canlı görüşme alanındaki "Odayı Kontrol Et / Bağlan" butonu */
+input[type="tel"] + button,
+input[type="tel"] ~ button,
+input[placeholder*="Telefon"] + button,
+input[placeholder*="Telefon"] ~ button,
+[class*="room"] button,
+[class*="live"] button,
+[class*="call"] button,
+[class*="video"] button {
+  background: #0f3d2e !important;
+  background-color: #0f3d2e !important;
+  background-image: none !important;
+  color: #f8f7f3 !important;
+  border: 1.5px solid #9e7b2b !important;
+  border-radius: 8px !important;
+  font-weight: 600 !important;
+  box-shadow: none !important;
+}
+
+input[type="tel"] + button:hover,
+input[type="tel"] ~ button:hover,
+input[placeholder*="Telefon"] + button:hover,
+input[placeholder*="Telefon"] ~ button:hover,
+[class*="room"] button:hover,
+[class*="live"] button:hover,
+[class*="call"] button:hover,
+[class*="video"] button:hover {
+  background: #175440 !important;
+  background-color: #175440 !important;
+  border-color: #c8a44d !important;
+}
