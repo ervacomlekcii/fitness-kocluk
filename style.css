@@ -2242,3 +2242,14 @@ div.package-card.free-trial-card ul.package-features li::before {
   justify-self: center !important;
   margin-top: 8px !important;
 }
+/* Ücretsiz kart ile alt satır arasına net nefes payı bırak */
+div.package-card.free-trial-card {
+  margin-bottom: 28px !important;
+  position: relative;
+  z-index: 1;
+}
+
+/* Alttaki kartların üst rozetinin ücretsiz kartla çakışmasını engelle */
+.free-trial-card ~ * {
+  margin-top: 14px !important;
+}
