@@ -2353,3 +2353,277 @@ div.package-card.free-trial-card {
     letter-spacing: 0.08em;
   }
 }
+/* Siyah/koyu kareyi kesip logoyu büyüt */
+.navbar .brand-mark,
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+
+.navbar .brand-logo,
+.brand-logo {
+  height: 68px !important;
+  width: auto !important;
+  max-width: none !important;
+  display: block;
+  object-fit: contain;
+  background: transparent !important;
+  mix-blend-mode: multiply;
+}
+
+/* Navbar yüksekliği dar kalırsa taşmasın */
+.navbar,
+.nav-content {
+  min-height: 82px;
+}
+/* VELORA monogramın yanında/altında marka metni */
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  line-height: 1.15;
+}
+
+.brand-name {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #0f3d2e;
+}
+
+.brand-tagline {
+  margin-top: 2px;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: #9e7b2b;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+  .brand-name {
+    font-size: 15px;
+  }
+
+  .brand-tagline {
+    font-size: 8px;
+    letter-spacing: 0.08em;
+  }
+}
+/* VELORA Hero: Zümrüt & Altın Paleti */
+.hero,
+.hero-section,
+section[class*="hero"] {
+  background: linear-gradient(180deg, #f8f7f3 0%, #f1f5f3 100%);
+}
+
+/* Üst rozet: BİREBİR ONLİNE COACHING */
+.hero .badge,
+.hero .hero-badge,
+.hero .eyebrow,
+.hero [class*="badge"],
+.hero [class*="tag"]:first-child {
+  background: rgba(15, 61, 46, 0.08) !important;
+  color: #0f3d2e !important;
+  border: 1px solid rgba(158, 123, 43, 0.45) !important;
+}
+
+/* Ana başlık: SINIRLARINI ZORLA, EN İYİ VERSİYONUNA ULAŞ */
+.hero h1,
+.hero-title,
+section[class*="hero"] h1 {
+  color: #0f3d2e !important;
+}
+
+.hero h1 span,
+.hero h1 em,
+.hero-title span {
+  color: #9e7b2b !important;
+}
+
+/* Alt açıklama metni */
+.hero p,
+.hero-subtitle,
+section[class*="hero"] p {
+  color: #3a4a43 !important;
+}
+
+/* Birincil buton: Müsait saatleri gör & Randevu al */
+.hero .btn-primary,
+.hero .btn:first-of-type,
+.hero a[href*="randevu"] {
+  background: #0f3d2e !important;
+  border: 1px solid #0f3d2e !important;
+  color: #f8f7f3 !important;
+  box-shadow: 0 8px 20px rgba(15, 61, 46, 0.16) !important;
+}
+
+.hero .btn-primary:hover,
+.hero .btn:first-of-type:hover,
+.hero a[href*="randevu"]:hover {
+  background: #175440 !important;
+  border-color: #9e7b2b !important;
+}
+
+/* İkincil buton: WhatsApp'tan Bilgi Al */
+.hero .btn-secondary,
+.hero .btn-outline,
+.hero .btn:last-of-type,
+.hero a[href*="wa.me"],
+.hero a[href*="whatsapp"] {
+  background: transparent !important;
+  color: #0f3d2e !important;
+  border: 1.5px solid #9e7b2b !important;
+}
+
+.hero .btn-secondary:hover,
+.hero .btn-outline:hover,
+.hero .btn:last-of-type:hover,
+.hero a[href*="wa.me"]:hover,
+.hero a[href*="whatsapp"]:hover {
+  background: rgba(158, 123, 43, 0.1) !important;
+  color: #0f3d2e !important;
+}
+/* VELORA Footer Renk & Tipografi */
+footer,
+.footer,
+.site-footer {
+  background: #0f3d2e !important;
+  color: #f4f6f5 !important;
+  border-top: 2px solid rgba(198, 156, 58, 0.55) !important;
+}
+
+.footer-logo,
+footer h2,
+footer h3,
+footer .logo {
+  color: #f8f7f3 !important;
+  letter-spacing: 0.14em;
+}
+
+.footer-tagline {
+  display: block;
+  margin-top: 4px;
+  margin-bottom: 10px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: #d6b25e !important;
+  text-transform: uppercase;
+}
+
+footer p {
+  color: rgba(244, 246, 245, 0.85) !important;
+}
+
+/* Footer içindeki WhatsApp butonunu zümrüt-altına uyarla */
+footer a[href*="wa.me"],
+footer a[href*="whatsapp"],
+footer .btn-whatsapp {
+  background: #c69c3a !important;
+  color: #0f3d2e !important;
+  border: none !important;
+  font-weight: 700 !important;
+}
+
+footer a[href*="wa.me"]:hover,
+footer a[href*="whatsapp"]:hover,
+footer .btn-whatsapp:hover {
+  background: #d6b25e !important;
+}
+/* VELORA Tek Ton Kilidi (Zümrüt #0f3d2e + Altın #9e7b2b) */
+:root {
+  --velora-green: #0f3d2e;
+  --velora-green-hover: #175440;
+  --velora-gold: #9e7b2b;
+  --velora-gold-light: #c8a44d;
+  --velora-cream: #f8f7f3;
+}
+
+/* Footer logo + yazı hizası */
+.footer-brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  margin-bottom: 10px;
+}
+
+.footer-logo-img {
+  height: 44px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+  background: #f8f7f3;
+  padding: 4px;
+  border-radius: 6px;
+}
+
+.footer-brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+/* Footer içindeki sağ kutu (mor/lacivert kalıntıyı temizle) */
+footer .contac-box,
+footer .contact-box,
+footer [class*="contact"] {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid rgba(200, 164, 77, 0.35) !important;
+  border-radius: 12px !important;
+}
+
+/* Sayfadaki tüm aksiyon butonlarını tek palete çek */
+.btn,
+button.btn,
+a[href*="wa.me"],
+a[href*="whatsapp"],
+.btn-success,
+.btn-primary,
+[id*="approve"],
+[id*="check"],
+.booking-grid button {
+  background: var(--velora-green) !important;
+  border: 1px solid var(--velora-gold-light) !important;
+  color: var(--velora-cream) !important;
+  box-shadow: none !important;
+}
+
+.btn:hover,
+button.btn:hover,
+a[href*="wa.me"]:hover,
+a[href*="whatsapp"]:hover,
+.btn-success:hover,
+.btn-primary:hover,
+[id*="approve"]:hover,
+[id*="check"]:hover,
+.booking-grid button:hover {
+  background: var(--velora-green-hover) !important;
+}
+
+/* Footer'daki altın vurgu butonu */
+footer a[href*="wa.me"],
+footer a[href*="whatsapp"] {
+  background: var(--velora-gold) !important;
+  border-color: var(--velora-gold-light) !important;
+  color: var(--velora-cream) !important;
+}
+
+/* Canlı görüşme kutusu kenarlığı */
+input[type="tel"],
+input[placeholder*="Telefon"] {
+  border-color: rgba(15, 61, 46, 0.25) !important;
+}
+
+input[type="tel"]:focus,
+input[placeholder*="Telefon"]:focus {
+  outline: none;
+  border-color: var(--velora-gold) !important;
+}
