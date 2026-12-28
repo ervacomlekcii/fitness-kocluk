@@ -2123,3 +2123,25 @@ div[id] {
     width: 100%;
   }
 }
+/* Rozetin tam genişliğe uzamasını engelle */
+.free-trial-card .package-badge {
+  display: inline-block !important;
+  width: fit-content !important;
+  align-self: flex-start !important;
+}
+
+/* Mobilde yatay taşmayı ve alttaki kartın kesilmesini önle */
+@media (max-width: 900px) {
+  .packages-grid,
+  .pricing-grid,
+  .cards-grid,
+  .plans-grid,
+  .packages-container,
+  .pricing-container {
+    overflow-x: hidden !important;
+  }
+
+  .free-trial-card {
+    margin-bottom: 16px !important;
+  }
+}
