@@ -2171,3 +2171,21 @@ div[id] {
     -webkit-overflow-scrolling: touch;
   }
 }
+/* Rozeti metni kadar yap */
+div.package-card.free-trial-card > span.package-badge {
+  display: inline-block !important;
+  width: fit-content !important;
+  max-width: max-content !important;
+  align-self: flex-start !important;
+  flex: 0 0 auto !important;
+}
+
+/* Mobilde alttaki 3 kartı yatay kaydırma yerine alt alta diz */
+@media (max-width: 900px) {
+  div.package-card.free-trial-card ~ div.package-card,
+  div.package-card.free-trial-card ~ * {
+    min-width: 100% !important;
+    max-width: 100% !important;
+    flex: 0 0 100% !important;
+  }
+}
